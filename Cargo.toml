@@ -2,9 +2,23 @@
 name = "awrtconf"
 version = "1.0.0"
 edition = "2021"
-authors = ["BigNerd95"]
-description = "Asuswrt Configs Deobfuscator - Tool to deobfuscate asuswrt config files"
+authors = ["BigNerd95", "Daniel Bodnar <danielbodnar@users.noreply.github.com>"]
+description = "A fast, safe CLI tool to deobfuscate and manipulate ASUS router configuration files"
 license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/BigNerd95/Asuswrt-Configs-Deobfuscator"
+repository = "https://github.com/BigNerd95/Asuswrt-Configs-Deobfuscator"
+documentation = "https://docs.rs/awrtconf"
+keywords = ["asus", "router", "config", "deobfuscate", "nvram"]
+categories = ["command-line-utilities", "encoding", "parser-implementations"]
+rust-version = "1.70"
+exclude = [
+    ".git/*",
+    ".gitignore",
+    "*.py",
+    "*.CFG",
+    "*.json",
+]
 
 [dependencies]
 clap = { version = "4.5", features = ["derive"] }
@@ -13,6 +27,16 @@ serde_json = "1.0"
 rand = "0.8"
 anyhow = "1.0"
 
+[[bin]]
+name = "awrtconf"
+path = "src/main.rs"
+
 [profile.release]
 lto = true
 strip = true
+codegen-units = 1
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
